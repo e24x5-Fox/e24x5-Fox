@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#391b34">
+  <meta name="description" content="e24x5 — соцсети, музыка и русификаторы игр.">
+  <title>e24x5</title>
+  <link rel="icon" href="https://r2.guns.lol/48393794-ceca-49d0-a66b-763097f5dcc4.webp">
+  <style>
+    :root {
+      color-scheme: dark;
+      font: 100%/1.5 system-ui, sans-serif;
+      color: #fff6fb;
+      background: #391b34;
+      --muted: #f3d9e8;
+      --edge: #ffdbec52;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      display: grid;
+      min-height: 100vh;
+      min-height: 100svh;
+      place-items: center;
+      margin: 0;
+      padding: clamp(1rem, 5vw, 3rem);
+      isolation: isolate;
+    }
+
+    body::before {
+      position: fixed;
+      z-index: -1;
+      inset: 0;
+      background:
+        linear-gradient(150deg, #26122254, #2e122e90),
+        url("https://r2.guns.lol/322b5c7b-56a0-4f01-bbc8-bf86d7f82935.webp") center / cover no-repeat,
+        radial-gradient(at 48% 20%, #a35678, #391b34);
+      content: "";
+    }
+
+    main { display: grid; width: min(100%, 41rem); gap: .85rem; }
+    h1, p { margin: 0; }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible, select:focus-visible, audio:focus-visible {
+      outline: 2px solid #fff2bd;
+      outline-offset: 4px;
+    }
+
+    .glass {
+      border: 1px solid var(--edge);
+      border-radius: 1.6rem;
+      background: linear-gradient(135deg, #602c4dcc, #391631e8);
+      box-shadow: inset 0 1px #fff4f430, 0 18px 48px #29102060;
+      backdrop-filter: blur(14px);
+    }
+
+    .profile { padding: clamp(1rem, 4vw, 2rem); }
+    .identity { display: flex; align-items: center; gap: clamp(.85rem, 4vw, 1.35rem); }
+    .avatar {
+      display: block;
+      width: clamp(4.5rem, 19vw, 7.5rem);
+      height: auto;
+      aspect-ratio: 1;
+      object-fit: cover;
+      border: 2px solid #ffbcda;
+      border-radius: 42% 58% 47% 53% / 54% 46% 54% 46%;
+      box-shadow: 0 0 28px #ffa4ce66;
+    }
+
+    h1 {
+      font-size: clamp(2.6rem, 9vw, 4.3rem);
+      line-height: 1;
+      font-weight: 900;
+      letter-spacing: -.055em;
+      text-transform: uppercase;
+      text-shadow: 0 0 .45em #ffaddda0;
+    }
+
+    .greeting { margin-top: .35rem; color: var(--muted); font-weight: 650; }
+
+    .featured {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .7rem;
+      margin-block: 1.45rem;
+    }
+
+    .featured-link {
+      display: flex;
+      align-items: center;
+      gap: .7rem;
+      min-height: 4rem;
+      padding: .65rem .8rem;
+      border: 1px solid #ffebf631;
+      border-radius: .95rem;
+      background: #1b101b57;
+    }
+
+    .featured-link:hover, .socials a:hover { background: #ffbce034; border-color: #ffdded; }
+    .featured-link img { width: 2.45rem; height: 2.45rem; object-fit: cover; border-radius: .72rem; }
+    .featured-link small { display: block; color: var(--muted); font-size: .875rem; }
+
+    .socials {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: .6rem;
+      padding-top: 1rem;
+      border-top: 1px solid #ffebf631;
+    }
+
+    .socials a {
+      display: grid;
+      width: 2.9rem;
+      height: 2.9rem;
+      place-items: center;
+      overflow: hidden;
+      border: 1px solid var(--edge);
+      border-radius: 50%;
+      background: #21101f8f;
+    }
+
+    .socials img { width: 100%; height: 100%; object-fit: cover; }
+    .socials .github { font-size: .85rem; font-weight: 800; }
+
+    .player { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: .85rem; padding: .85rem; }
+    .cover { display: block; width: 4.25rem; height: 4.25rem; border-radius: .85rem; object-fit: cover; }
+    .player-controls { display: grid; gap: .35rem; }
+    .track {
+      justify-self: start;
+      max-width: 100%;
+      padding: .25rem .4rem;
+      border: 1px solid var(--edge);
+      border-radius: .45rem;
+      background: #32182d;
+      color: inherit;
+      font: 700 .9rem system-ui, sans-serif;
+    }
+    audio { display: block; width: 100%; height: 2.5rem; }
+    #audio-error { color: var(--muted); font-size: .88rem; }
+
+    @media (max-width: 440px) {
+      .featured { grid-template-columns: 1fr; }
+      .cover { width: 3rem; height: 3rem; }
+      .player { gap: .55rem; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="glass profile" aria-labelledby="name">
+      <header class="identity">
+        <img class="avatar" src="https://r2.guns.lol/48393794-ceca-49d0-a66b-763097f5dcc4.webp" alt="">
+        <div>
+          <h1 id="name">e24x5</h1>
+          <p class="greeting">привет?</p>
+        </div>
+      </header>
+
+      <div class="featured">
+        <a class="featured-link" href="https://discord.gg/S9pT7MJrkb">
+          <img src="https://r2.guns.lol/08ded43b-9ae5-4e0a-a57a-3a24dfa16ccc.webp" alt="">
+          <span><strong>Fluffy Lair</strong><small>Сервер Discord</small></span>
+        </a>
+        <a class="featured-link" href="https://e24x5-fox.github.io/claude-rus-hub/">
+          <img src="https://r2.guns.lol/effa4203-e330-4fa1-bfe7-05fe8a925663.webp" alt="">
+          <span><strong>Русификаторы игр</strong><small>Каталог переводов</small></span>
+        </a>
+      </div>
+
+      <nav class="socials" aria-label="Социальные сети">
+        <a href="https://suno.com/@e24x5" aria-label="Suno" title="Suno"><img src="https://r2.guns.lol/25ab8201-39e3-47b3-9f07-90119900df26.webp" alt=""></a>
+        <a href="https://www.twitch.tv/e24x5" aria-label="Twitch" title="Twitch"><img src="https://r2.guns.lol/45109d89-a1e2-4de9-af77-08a40cbd410f.webp" alt=""></a>
+        <a href="https://roblox.com/users/5806611645/profile" aria-label="Roblox" title="Roblox"><img src="https://r2.guns.lol/f8485023-abfe-4b10-9067-41de8e6141b0.webp" alt=""></a>
+        <a href="https://efurry.net/users/@e24x5" aria-label="eFurry" title="eFurry"><img src="https://r2.guns.lol/06613203-8082-40cc-b23c-fa3a94f124e9.webp" alt=""></a>
+        <a href="https://steamcommunity.com/id/E24X5" aria-label="Steam" title="Steam"><img src="https://r2.guns.lol/37cdbb47-20a7-40d1-bb19-5e3469f3f623.webp" alt=""></a>
+        <a href="https://youtube.com/@E24X5" aria-label="YouTube" title="YouTube"><img src="https://r2.guns.lol/7ad756f5-63a1-4792-8ffa-be7915d4c275.webp" alt=""></a>
+        <a href="https://t.me/Foxexxe" aria-label="Telegram" title="Telegram"><img src="https://r2.guns.lol/35b5a045-3753-47c5-b7e9-e68cb5298236.webp" alt=""></a>
+        <a class="github" href="https://github.com/e24x5-Fox">GitHub</a>
+      </nav>
+    </section>
+
+    <section class="glass player" aria-label="Музыкальный плеер">
+      <img class="cover" id="cover" src="https://r2.guns.lol/a99e006f-1130-4dff-935f-31fc54060fdb.webp" alt="">
+      <div class="player-controls">
+        <select class="track" id="track" aria-label="Выбрать трек">
+          <option value="b65b02d3-5b9c-419a-b40b-b62753c8680a" data-cover="a99e006f-1130-4dff-935f-31fc54060fdb">SPIM_V_MESTE</option>
+          <option value="63048234-1f62-4ba0-9eb9-437f8f47a36e" data-cover="a65d1147-1363-450a-9376-2b6e85931f55">UZHAS</option>
+          <option value="40836f62-4a8a-4d9b-bd0e-402fe32bb599" data-cover="e44fc5fb-5010-4e16-9cd5-24174eb6e760">DEMON DRIFT</option>
+          <option value="f2c4cf3a-535f-47e0-8795-94563fbf2db6" data-cover="d82300b0-295a-4d8b-b6b8-e4ebc33b15c0">ZAVIS</option>
+        </select>
+        <audio id="audio" controls preload="none" src="https://r2.guns.lol/b65b02d3-5b9c-419a-b40b-b62753c8680a.mp3"></audio>
+        <p id="audio-error" role="status" hidden>Трек не загрузился. Попробуй выбрать другой.</p>
+      </div>
+    </section>
+  </main>
+  <script>
+    const track = document.querySelector('#track');
+    const audio = document.querySelector('#audio');
+    const cover = document.querySelector('#cover');
+    const error = document.querySelector('#audio-error');
+    const media = 'https://r2.guns.lol/';
+
+    function updateTrack() {
+      const selected = track.selectedOptions[0];
+      error.hidden = true;
+      audio.src = media + selected.value + '.mp3';
+      cover.src = media + selected.dataset.cover + '.webp';
+    }
+
+    track.addEventListener('change', updateTrack);
+    audio.addEventListener('error', () => { error.hidden = false; });
+    if (track.selectedIndex !== 0) updateTrack();
+  </script>
+</body>
+</html>
