@@ -698,6 +698,7 @@
   <rect x="762" y="40" width="12" height="12" rx="2" ry="2" fill="#40c463">
     <animate attributeName="fill" calcMode="discrete" dur="57.63s" repeatCount="indefinite" values="#40c463;#d0d7de" keyTimes="0;0.5825" />
   </rect>
+  <rect x="762" y="54" width="12" height="12" rx="2" ry="2" fill="#ebedf0" />
   <rect x="34.00" y="132" width="5.20" height="12" rx="2" ry="2" fill="#d0d7de">
     <animate attributeName="fill" calcMode="discrete" dur="57.63s" repeatCount="indefinite" values="#d0d7de;#9be9a8" keyTimes="0;0.0812" />
   </rect>
